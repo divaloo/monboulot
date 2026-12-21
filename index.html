@@ -153,6 +153,27 @@ body{background:radial-gradient(circle at 12% 8%,#f8e9df 0,transparent 28%),radi
  .welcome .robot{top:60%;transform:translate(-50%,-50%) scale(.98)}
 }
 
+
+/* Réactions faciales uniquement, mascotte ancrée à droite */
+.welcome>div:first-child{max-width:43%;left:30px;right:auto}
+.welcome .robot{
+ left:auto;right:34px;top:52%;transform:translateY(-50%) scale(1.48);
+ animation:none!important
+}
+.welcome .robot:hover .eye{transform:scaleY(.5);border-radius:50% 50% 45% 45%}
+.welcome .robot:hover .mouth{left:44px;top:43px;width:22px;height:14px;border-bottom-width:4px}
+.welcome .robot.happy,.welcome .robot.proud{animation:none!important}
+.welcome .robot.proud .eye{transform:scaleY(.72);border-radius:45%}
+.welcome .robot.proud .mouth{left:42px;top:40px;width:26px;height:18px;border-bottom:0;border-top:4px solid #d9f0e2;border-radius:50% 50% 0 0;transform:rotate(180deg)}
+@media(max-width:700px){
+ .welcome>div:first-child{max-width:52%;left:20px}
+ .welcome .robot{right:4px;left:auto;top:58%;transform:translateY(-50%) scale(1.08)}
+}
+@media(max-width:430px){
+ .welcome>div:first-child{max-width:56%}
+ .welcome .robot{right:-10px;top:62%;transform:translateY(-50%) scale(.88)}
+}
+
 </style></head>
 <body><div class="app">
 <header class="top"><div class="brand"><div class="logo">☕</div><div><h1>Mon Petit Assistant</h1><p>Ton petit coin de bureau, tout doux.</p></div></div><div class="datepill" id="dateLabel"></div></header>
@@ -172,19 +193,18 @@ body{background:radial-gradient(circle at 12% 8%,#f8e9df 0,transparent 28%),radi
 (()=>{const $=id=>document.getElementById(id),KEY='pistache.tasks.v1';let tasks=[],view='today',editing=null;try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 const today=new Date();today.setHours(0,0,0,0);const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),date=s=>s?new Date(s+'T00:00:00'):null,fmt=s=>date(s)?.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})||'',isToday=t=>t.due===iso(today),isLate=t=>t.due&&date(t.due)<today,active=()=>tasks.filter(t=>!t.done);
 const save=()=>localStorage.setItem(KEY,JSON.stringify(tasks)),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),say=m=>{$('speech').textContent=m},toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)};
-const heroRobot=document.querySelector('.welcome .robot');let cheerTimer;
-function cheer(){if(!heroRobot)return;heroRobot.classList.add('happy');clearTimeout(cheerTimer);cheerTimer=setTimeout(()=>heroRobot.classList.remove('happy'),1500)}
-if(heroRobot)heroRobot.addEventListener('mouseenter',cheer);
+const heroRobot=document.querySelector('.welcome .robot');let proudTimer;
+function celebrate(){if(!heroRobot)return;heroRobot.classList.remove('proud');void heroRobot.offsetWidth;heroRobot.classList.add('proud');clearTimeout(proudTimer);proudTimer=setTimeout(()=>heroRobot.classList.remove('proud'),1800)}
 const titles={today:['Le programme du jour','Tes priorités, sans pression.'],all:['Toutes tes tâches','Tout ce qui est encore dans ton petit carnet.'],waiting:['En attente de réponse','Les dossiers qui ont besoin d’un retour.'],late:['À relancer','Les dates de suivi sont arrivées ou dépassées.']};
 function render(){const a=active(),tod=a.filter(t=>t.kind!=='waiting'&&(!t.due||isToday(t))),wait=a.filter(t=>t.kind==='waiting'),late=a.filter(t=>t.due&&date(t.due)<=today);$('nToday').textContent=tod.length;$('nAll').textContent=a.length;$('nWait').textContent=wait.length;$('nLate').textContent=late.length;$('sToday').textContent=tod.length;$('sWait').textContent=wait.length;$('sLate').textContent=late.length;$('listTitle').textContent=titles[view][0];$('listSub').textContent=titles[view][1];let list=view==='today'?tod:view==='waiting'?wait:view==='late'?late:a;list=[...list].sort((x,y)=>(x.due||'9999').localeCompare(y.due||'9999'));$('tasks').innerHTML='';
 if(!list.length)$('tasks').innerHTML='<div class="empty"><div style="font-size:27px">🌷</div><b>Tout est calme ici !</b><br>Tu peux souffler un peu, ou ajouter une nouvelle mission.</div>';
 list.forEach(t=>{const el=document.createElement('div');el.className='task';el.innerHTML='<button class="check" title="Terminer">✓</button><div class="taskbody"><div class="tasktitle"></div><div class="meta"></div></div><div class="actions"><button class="iconbtn edit" title="Modifier">✎</button><button class="iconbtn del" title="Supprimer">×</button></div>';el.querySelector('.tasktitle').textContent=t.title;const meta=el.querySelector('.meta');const tag=(txt,cls='')=>{const s=document.createElement('span');s.className='tag '+cls;s.textContent=txt;meta.append(s)};if(t.client)tag('▣ '+t.client);if(t.kind==='waiting')tag('💌 En attente','wait');if(t.due)tag(isLate(t)?'En retard · '+fmt(t.due):isToday(t)?'Aujourd’hui':'À revoir · '+fmt(t.due),isLate(t)?'late':isToday(t)?'today':'');if(t.note)tag('Note : '+t.note);
-el.querySelector('.check').onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);save();render();say('Bravo ! Une mission de moins dans ton carnet. Je suis fier de toi !');toast('Mission terminée et supprimée.')};el.querySelector('.del').onclick=()=>{if(confirm('Supprimer définitivement cette tâche ?')){tasks=tasks.filter(x=>x.id!==t.id);save();render();toast('Tâche supprimée.')}};el.querySelector('.edit').onclick=()=>open(t);$('tasks').append(el)});
+el.querySelector('.check').onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);save();render();celebrate();say('Bravo ! Une mission de moins dans ton carnet. Je suis fier de toi !');toast('Mission terminée et supprimée.')};el.querySelector('.del').onclick=()=>{if(confirm('Supprimer définitivement cette tâche ?')){tasks=tasks.filter(x=>x.id!==t.id);save();render();toast('Tâche supprimée.')}};el.querySelector('.edit').onclick=()=>open(t);$('tasks').append(el)});
 const reminders=a.filter(t=>t.due&&date(t.due)<=new Date(today.getTime()+3*86400000)).sort((x,y)=>x.due.localeCompare(y.due)).slice(0,4);$('reminderList').innerHTML=reminders.length?'':'<div class="reminder">Aucun rappel dans les trois prochains jours. Pistache peut se détendre !</div>';reminders.forEach(t=>{const r=document.createElement('div');r.className='reminder';r.textContent='⏰ '+(isToday(t)?'Aujourd’hui':fmt(t.due))+' · '+t.title;$('reminderList').append(r)});if(late.length)say('Psst… j’ai repéré '+late.length+' mission(s) à relancer. On regarde ça ensemble ?');else if(!a.length)say('Ton carnet est tout léger. On peut commencer une nouvelle journée !')}
 function open(t){editing=t?.id||null;$('modalTitle').textContent=t?'Modifier la mission':'Ajouter une mission';$('title').value=t?.title||'';$('client').value=t?.client||'';$('kind').value=t?.kind||'todo';$('due').value=t?.due||'';$('note').value=t?.note||'';$('modalbg').classList.add('show');$('title').focus()}function close(){$('modalbg').classList.remove('show');$('form').reset();editing=null}
-$('add').onclick=()=>open();$('cancel').onclick=close;$('modalbg').onclick=e=>{if(e.target===$('modalbg'))close()};$('form').onsubmit=e=>{e.preventDefault();const t={id:editing||uid(),title:$('title').value.trim(),client:$('client').value.trim(),kind:$('kind').value,due:$('due').value,note:$('note').value.trim(),done:false};if(!t.title)return;if(editing)tasks=tasks.map(x=>x.id===editing?t:x);else{tasks.push(t);cheer()}save();close();render();say('C’est ajouté ! Je garde cette mission bien au chaud dans mon carnet.');toast('Mission enregistrée sur cet appareil.')};
+$('add').onclick=()=>open();$('cancel').onclick=close;$('modalbg').onclick=e=>{if(e.target===$('modalbg'))close()};$('form').onsubmit=e=>{e.preventDefault();const t={id:editing||uid(),title:$('title').value.trim(),client:$('client').value.trim(),kind:$('kind').value,due:$('due').value,note:$('note').value.trim(),done:false};if(!t.title)return;if(editing)tasks=tasks.map(x=>x.id===editing?t:x);else tasks.push(t);save();close();render();say('C’est ajouté ! Je garde cette mission bien au chaud dans mon carnet.');toast('Mission enregistrée sur cet appareil.')};
 $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.view;$('nav').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
-function quick(){const v=$('quick').value.trim();if(!v)return;const low=v.toLowerCase(),days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];let due='';days.forEach((d,i)=>{if(!due&&low.includes(d)){let n=(i-today.getDay()+7)%7;if(!n)n=7;const dt=new Date(today);dt.setDate(dt.getDate()+n);due=iso(dt)}});const kind=/attendre|attente|réponse|retour|validation/.test(low)?'waiting':'todo';tasks.push({id:uid(),title:v,client:'',kind,due,note:'',done:false});cheer();save();$('quick').value='';view='all';$('nav').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));render();say(due?'Bien reçu ! Je te le rappellerai autour de cette date.':'Mission ajoutée. Tu peux préciser une date en la modifiant.');toast('Ajouté à tes missions.')}
+function quick(){const v=$('quick').value.trim();if(!v)return;const low=v.toLowerCase(),days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];let due='';days.forEach((d,i)=>{if(!due&&low.includes(d)){let n=(i-today.getDay()+7)%7;if(!n)n=7;const dt=new Date(today);dt.setDate(dt.getDate()+n);due=iso(dt)}});const kind=/attendre|attente|réponse|retour|validation/.test(low)?'waiting':'todo';tasks.push({id:uid(),title:v,client:'',kind,due,note:'',done:false});save();$('quick').value='';view='all';$('nav').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));render();say(due?'Bien reçu ! Je te le rappellerai autour de cette date.':'Mission ajoutée. Tu peux préciser une date en la modifiant.');toast('Ajouté à tes missions.')}
 $('quickBtn').onclick=quick;$('quick').addEventListener('keydown',e=>{if(e.key==='Enter')quick()});$('dateLabel').textContent=today.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});$('greeting').textContent=new Date().getHours()<12?'BONJOUR, ON S’Y MET EN DOUCEUR ?':'BON RETOUR, ON REPREND TRANQUILLEMENT ?';render();
 })();
 </script></body></html>
