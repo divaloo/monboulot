@@ -17,6 +17,65 @@
 .right{display:grid;gap:15px}.buddy{text-align:center;padding:17px;overflow:hidden}.buddy .robot{margin:-3px auto -8px;transform:scale(.78);transform-origin:top center;height:205px;animation:none}.buddy h3{font:900 17px Nunito;margin:4px 0}.buddy p{font-size:11px;color:var(--muted);margin:0}.bubble{margin-top:13px;background:#f7eee6;padding:12px;border-radius:14px;font-size:12px;color:#806e60;line-height:1.5}.reminders{padding:17px}.reminders h3{font:900 15px Nunito;margin:0 0 9px}.reminder{padding:9px 0;border-top:1px solid #f0e8df;font-size:11px;color:#7e7066;display:flex;gap:8px}.quick{display:flex;gap:8px;margin-top:12px}.quick input{min-width:0;flex:1;border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:11px;outline:none}.quick input:focus{border-color:var(--peach)}
 .modalbg{position:fixed;inset:0;background:#3e342e66;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modalbg.show{display:flex}.modal{width:min(470px,100%);background:var(--card);border-radius:22px;padding:22px}.modal h3{font:900 21px Nunito;margin:0 0 16px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:11px;font-weight:800;color:#84766b}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#fffdf9;padding:11px;border-radius:11px;color:var(--ink);outline:none}.field textarea{min-height:65px;resize:vertical}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#55483f;color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;transition:.2s;z-index:8;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}footer{text-align:center;color:#ab9d91;font-size:10px;margin:16px}
 @media(max-width:1050px){.layout{grid-template-columns:210px minmax(0,1fr)}.right{grid-column:2;grid-template-columns:1fr 1fr}.side{grid-row:1 / span 2}}@media(max-width:700px){.app{padding:13px}.layout{display:flex;flex-direction:column}.side{position:static;width:100%;padding:11px}.overline,.note{display:none}.nav{grid-template-columns:repeat(4,1fr)}.nav button{justify-content:center;flex-direction:column;gap:3px;padding:8px 3px;font-size:10px}.count{display:none}.center,.right{width:100%}.right{display:grid;grid-template-columns:1fr 1fr}.welcome{padding:18px}.welcome .robot{transform:scale(.88);transform-origin:right center;width:215px;margin-left:-8px;margin-right:-5px}.card{padding:15px}.stats{gap:7px}.stat{padding:10px}.num{font-size:21px}}@media(max-width:430px){.right{grid-template-columns:1fr}.welcome .robot{display:block;transform:scale(.72);transform-origin:right center;width:165px;margin-left:-48px;margin-right:-15px}.head{align-items:flex-start}.primary{font-size:11px;padding:10px}}
+
+/* Dashboard refresh — identité Pistache conservée */
+body{background:radial-gradient(circle at 12% 8%,#f8e9df 0,transparent 28%),radial-gradient(circle at 90% 15%,#eee5f2 0,transparent 30%),var(--bg)}
+.app{max-width:1580px;padding:26px 30px}
+.top{padding:14px 18px;background:rgba(255,250,244,.88);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.logo{background:linear-gradient(145deg,#f3d9c8,#e6d6c7);box-shadow:0 5px 12px #9b806522}
+.brand h1{font-size:21px;letter-spacing:-.4px}
+.layout{grid-template-columns:215px minmax(380px,1fr) 290px;gap:17px}
+.panel,.card{border-radius:25px;box-shadow:0 14px 34px #76604a14}
+.side{padding:18px 14px;background:rgba(255,250,244,.94)}
+.nav button{padding:13px 12px;border-radius:14px;transition:background .18s,transform .18s}
+.nav button:hover{background:#f8eee5;transform:translateX(2px)}
+.nav button.active{background:linear-gradient(100deg,#f2dfd3,#f4e9df);color:#785746;box-shadow:inset 3px 0 #d99f83}
+.welcome{min-height:345px;padding:28px 30px;position:relative;overflow:hidden;border:0;background:linear-gradient(120deg,#f9e5d8 0%,#f8eee6 48%,#e9e3ed 100%)}
+.welcome:before{content:'';position:absolute;width:310px;height:310px;border-radius:50%;background:#fffaf477;right:8%;top:10px;filter:blur(2px)}
+.welcome:after{content:'';position:absolute;inset:auto 0 0;height:7px;background:linear-gradient(90deg,#d99f83,#d5c9e2,#a9bea4);opacity:.7}
+.welcome>div:first-child{position:relative;z-index:2;max-width:52%}
+.eyebrow{color:#a87961}
+.welcome h2{font-size:clamp(26px,3vw,36px);line-height:1.13;letter-spacing:-.8px}
+.welcome p{font-size:14px;max-width:320px}
+.welcome .robot{width:300px;height:300px;transform:scale(1.12);transform-origin:center center;margin-right:10px;z-index:1}
+.stats{gap:12px;margin:15px 0}
+.stat{padding:15px 17px;border-radius:19px;background:linear-gradient(145deg,#fffaf4,#f8f0e9);box-shadow:0 7px 18px #76604a0c}
+.stat:nth-child(2){background:linear-gradient(145deg,#f5f4ed,#e9eee5)}
+.stat:nth-child(3){background:linear-gradient(145deg,#f8f1f8,#eee7f2)}
+.num{font-size:28px;color:#795d4d}
+.card{padding:22px}
+.head h3{font-size:19px}
+.primary{background:linear-gradient(110deg,#d99f83,#c98c70);box-shadow:0 5px 12px #b9816630}
+.primary:hover{background:#c98c70;transform:translateY(-1px)}
+.task{background:#fffdf9;border-color:#eee3d9;padding:14px 15px;transition:transform .16s,box-shadow .16s}
+.task:hover{transform:translateY(-1px);box-shadow:0 6px 15px #76604a0c}
+.right{gap:15px}
+.buddy{background:linear-gradient(155deg,#fffaf4,#f1e8ed);padding:16px}
+.buddy .robot{transform:scale(.78);transform-origin:top center;height:205px;animation:none}
+.buddy h3{font-size:18px}
+.bubble{background:#f6e9e1;border:1px solid #efdfd5}
+.reminders{background:#fffaf4}
+.reminders h3{font-size:16px}
+.note{background:linear-gradient(145deg,#f7eee5,#f1e9e0)}
+.datepill{background:#f8eee5}
+@media(max-width:1050px){.layout{grid-template-columns:195px minmax(0,1fr)}}
+@media(max-width:700px){
+ .app{padding:10px}.top{padding:11px 13px;border-radius:18px}
+ .layout{display:flex;flex-direction:column}.side{width:100%}
+ .welcome{min-height:265px;padding:20px 17px}
+ .welcome>div:first-child{max-width:58%}
+ .welcome h2{font-size:24px}
+ .welcome p{font-size:12px}
+ .welcome .robot{transform:scale(.82);transform-origin:right center;width:190px;height:255px;margin-left:-20px;margin-right:-8px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat{padding:10px}.num{font-size:22px}
+}
+@media(max-width:430px){
+ .welcome .robot{transform:scale(.7);width:150px;margin-left:-35px;margin-right:-10px}
+ .welcome>div:first-child{max-width:62%}
+ .welcome h2{font-size:21px}
+}
+
 </style></head>
 <body><div class="app">
 <header class="top"><div class="brand"><div class="logo">☕</div><div><h1>Mon Petit Assistant</h1><p>Ton petit coin de bureau, tout doux.</p></div></div><div class="datepill" id="dateLabel"></div></header>
