@@ -125,6 +125,34 @@ body{background:radial-gradient(circle at 12% 8%,#f8e9df 0,transparent 28%),radi
  .welcome h2{font-size:22px}
 }
 
+
+/* Correctif mascotte : toutes les pièces restent solidaires */
+.robot{animation:none!important}
+.welcome .robot{
+ position:absolute;left:50%;top:52%;width:245px;height:255px;margin:0;
+ transform:translate(-50%,-50%) scale(1.48);transform-origin:center center;
+ animation:none!important;z-index:2
+}
+.welcome .robot .shadow{left:45px;width:155px;height:17px}
+.welcome .robot .antenna{left:119px}
+.welcome .robot .head{left:49px;top:25px}
+.welcome .robot .ear.l{left:34px}.welcome .robot .ear.r{right:34px}
+.welcome .robot .neck{left:111px;top:137px}
+.welcome .robot .body{left:67px;top:147px}
+.welcome .robot .arm.l{left:43px}.welcome .robot .arm.r{right:43px}
+.welcome .robot .leg.l{left:84px}.welcome .robot .leg.r{right:84px}
+.robot .eye,.robot .mouth{transition:transform .22s ease,width .22s ease,height .22s ease,border-radius .22s ease}
+.welcome .robot .mouth{left:48px;top:46px;width:13px;height:9px}
+.welcome .robot.happy .eye{transform:scaleY(.48);border-radius:50% 50% 45% 45%}
+.welcome .robot.happy .mouth{left:44px;top:43px;width:22px;height:14px;border-bottom-width:4px}
+.buddy .robot{animation:none!important}
+@media(max-width:700px){
+ .welcome .robot{top:59%;transform:translate(-50%,-50%) scale(1.12)}
+}
+@media(max-width:430px){
+ .welcome .robot{top:60%;transform:translate(-50%,-50%) scale(.98)}
+}
+
 </style></head>
 <body><div class="app">
 <header class="top"><div class="brand"><div class="logo">☕</div><div><h1>Mon Petit Assistant</h1><p>Ton petit coin de bureau, tout doux.</p></div></div><div class="datepill" id="dateLabel"></div></header>
@@ -144,6 +172,9 @@ body{background:radial-gradient(circle at 12% 8%,#f8e9df 0,transparent 28%),radi
 (()=>{const $=id=>document.getElementById(id),KEY='pistache.tasks.v1';let tasks=[],view='today',editing=null;try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 const today=new Date();today.setHours(0,0,0,0);const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),date=s=>s?new Date(s+'T00:00:00'):null,fmt=s=>date(s)?.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})||'',isToday=t=>t.due===iso(today),isLate=t=>t.due&&date(t.due)<today,active=()=>tasks.filter(t=>!t.done);
 const save=()=>localStorage.setItem(KEY,JSON.stringify(tasks)),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),say=m=>{$('speech').textContent=m},toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)};
+const heroRobot=document.querySelector('.welcome .robot');let cheerTimer;
+function cheer(){if(!heroRobot)return;heroRobot.classList.add('happy');clearTimeout(cheerTimer);cheerTimer=setTimeout(()=>heroRobot.classList.remove('happy'),1500)}
+if(heroRobot)heroRobot.addEventListener('mouseenter',cheer);
 const titles={today:['Le programme du jour','Tes priorités, sans pression.'],all:['Toutes tes tâches','Tout ce qui est encore dans ton petit carnet.'],waiting:['En attente de réponse','Les dossiers qui ont besoin d’un retour.'],late:['À relancer','Les dates de suivi sont arrivées ou dépassées.']};
 function render(){const a=active(),tod=a.filter(t=>t.kind!=='waiting'&&(!t.due||isToday(t))),wait=a.filter(t=>t.kind==='waiting'),late=a.filter(t=>t.due&&date(t.due)<=today);$('nToday').textContent=tod.length;$('nAll').textContent=a.length;$('nWait').textContent=wait.length;$('nLate').textContent=late.length;$('sToday').textContent=tod.length;$('sWait').textContent=wait.length;$('sLate').textContent=late.length;$('listTitle').textContent=titles[view][0];$('listSub').textContent=titles[view][1];let list=view==='today'?tod:view==='waiting'?wait:view==='late'?late:a;list=[...list].sort((x,y)=>(x.due||'9999').localeCompare(y.due||'9999'));$('tasks').innerHTML='';
 if(!list.length)$('tasks').innerHTML='<div class="empty"><div style="font-size:27px">🌷</div><b>Tout est calme ici !</b><br>Tu peux souffler un peu, ou ajouter une nouvelle mission.</div>';
@@ -151,9 +182,9 @@ list.forEach(t=>{const el=document.createElement('div');el.className='task';el.i
 el.querySelector('.check').onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);save();render();say('Bravo ! Une mission de moins dans ton carnet. Je suis fier de toi !');toast('Mission terminée et supprimée.')};el.querySelector('.del').onclick=()=>{if(confirm('Supprimer définitivement cette tâche ?')){tasks=tasks.filter(x=>x.id!==t.id);save();render();toast('Tâche supprimée.')}};el.querySelector('.edit').onclick=()=>open(t);$('tasks').append(el)});
 const reminders=a.filter(t=>t.due&&date(t.due)<=new Date(today.getTime()+3*86400000)).sort((x,y)=>x.due.localeCompare(y.due)).slice(0,4);$('reminderList').innerHTML=reminders.length?'':'<div class="reminder">Aucun rappel dans les trois prochains jours. Pistache peut se détendre !</div>';reminders.forEach(t=>{const r=document.createElement('div');r.className='reminder';r.textContent='⏰ '+(isToday(t)?'Aujourd’hui':fmt(t.due))+' · '+t.title;$('reminderList').append(r)});if(late.length)say('Psst… j’ai repéré '+late.length+' mission(s) à relancer. On regarde ça ensemble ?');else if(!a.length)say('Ton carnet est tout léger. On peut commencer une nouvelle journée !')}
 function open(t){editing=t?.id||null;$('modalTitle').textContent=t?'Modifier la mission':'Ajouter une mission';$('title').value=t?.title||'';$('client').value=t?.client||'';$('kind').value=t?.kind||'todo';$('due').value=t?.due||'';$('note').value=t?.note||'';$('modalbg').classList.add('show');$('title').focus()}function close(){$('modalbg').classList.remove('show');$('form').reset();editing=null}
-$('add').onclick=()=>open();$('cancel').onclick=close;$('modalbg').onclick=e=>{if(e.target===$('modalbg'))close()};$('form').onsubmit=e=>{e.preventDefault();const t={id:editing||uid(),title:$('title').value.trim(),client:$('client').value.trim(),kind:$('kind').value,due:$('due').value,note:$('note').value.trim(),done:false};if(!t.title)return;if(editing)tasks=tasks.map(x=>x.id===editing?t:x);else tasks.push(t);save();close();render();say('C’est ajouté ! Je garde cette mission bien au chaud dans mon carnet.');toast('Mission enregistrée sur cet appareil.')};
+$('add').onclick=()=>open();$('cancel').onclick=close;$('modalbg').onclick=e=>{if(e.target===$('modalbg'))close()};$('form').onsubmit=e=>{e.preventDefault();const t={id:editing||uid(),title:$('title').value.trim(),client:$('client').value.trim(),kind:$('kind').value,due:$('due').value,note:$('note').value.trim(),done:false};if(!t.title)return;if(editing)tasks=tasks.map(x=>x.id===editing?t:x);else{tasks.push(t);cheer()}save();close();render();say('C’est ajouté ! Je garde cette mission bien au chaud dans mon carnet.');toast('Mission enregistrée sur cet appareil.')};
 $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.view;$('nav').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
-function quick(){const v=$('quick').value.trim();if(!v)return;const low=v.toLowerCase(),days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];let due='';days.forEach((d,i)=>{if(!due&&low.includes(d)){let n=(i-today.getDay()+7)%7;if(!n)n=7;const dt=new Date(today);dt.setDate(dt.getDate()+n);due=iso(dt)}});const kind=/attendre|attente|réponse|retour|validation/.test(low)?'waiting':'todo';tasks.push({id:uid(),title:v,client:'',kind,due,note:'',done:false});save();$('quick').value='';view='all';$('nav').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));render();say(due?'Bien reçu ! Je te le rappellerai autour de cette date.':'Mission ajoutée. Tu peux préciser une date en la modifiant.');toast('Ajouté à tes missions.')}
+function quick(){const v=$('quick').value.trim();if(!v)return;const low=v.toLowerCase(),days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];let due='';days.forEach((d,i)=>{if(!due&&low.includes(d)){let n=(i-today.getDay()+7)%7;if(!n)n=7;const dt=new Date(today);dt.setDate(dt.getDate()+n);due=iso(dt)}});const kind=/attendre|attente|réponse|retour|validation/.test(low)?'waiting':'todo';tasks.push({id:uid(),title:v,client:'',kind,due,note:'',done:false});cheer();save();$('quick').value='';view='all';$('nav').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));render();say(due?'Bien reçu ! Je te le rappellerai autour de cette date.':'Mission ajoutée. Tu peux préciser une date en la modifiant.');toast('Ajouté à tes missions.')}
 $('quickBtn').onclick=quick;$('quick').addEventListener('keydown',e=>{if(e.key==='Enter')quick()});$('dateLabel').textContent=today.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});$('greeting').textContent=new Date().getHours()<12?'BONJOUR, ON S’Y MET EN DOUCEUR ?':'BON RETOUR, ON REPREND TRANQUILLEMENT ?';render();
 })();
 </script></body></html>
