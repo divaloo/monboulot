@@ -239,10 +239,10 @@ function frenchPublicHolidays(year){
 }
 function currentDeadline(){
  const deadline=new Date(today);deadline.setDate(deadline.getDate()+3);
- const holidays=frenchPublicHolidays(deadline.getFullYear());
- while(deadline.getDay()===0||deadline.getDay()===6||holidays.has(iso(deadline))){
+ while(true){
+  const holidays=frenchPublicHolidays(deadline.getFullYear());
+  if(deadline.getDay()!==0&&deadline.getDay()!==6&&!holidays.has(iso(deadline)))break;
   deadline.setDate(deadline.getDate()+1);
-  if(deadline.getFullYear()!==[...holidays][0]?.slice(0,4)*1&&deadline.getMonth()===0&&deadline.getDate()===1)break;
  }
  return deadline;
 }
