@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5eee5">
+<title>Mon Petit Assistant — Pistache</title>
+<link rel="icon" type="image/svg+xml" href="./pistache.svg">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap');
+:root{--bg:#f4ede4;--card:#fffaf4;--ink:#493f38;--muted:#97897d;--line:#eadfd3;--peach:#d99f83;--sage:#a9bea4;--lav:#d5c9e2;--shadow:0 12px 35px #76604a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:1420px;margin:auto;padding:25px;min-height:100vh}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;gap:12px;align-items:center}.logo{width:43px;height:43px;border-radius:15px;background:#e8d9c9;display:grid;place-items:center;font-size:23px}.brand h1{font:900 19px Nunito;margin:0}.brand p{font-size:12px;color:var(--muted);margin:2px 0}.datepill{background:#fff8ef;border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr) 280px;gap:18px;align-items:start}.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow)}.side{padding:17px;position:sticky;top:15px}.overline{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#ad9b8c;margin:8px 8px 12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:13px;color:#786b61;font-weight:700;display:flex;gap:10px;align-items:center}.nav button.active{background:#f4e6dc;color:#6b5144}.count{margin-left:auto;background:#fff;border-radius:20px;padding:2px 8px;font-size:11px}.note{margin-top:22px;background:#f7eee5;border-radius:16px;padding:13px;font-size:12px;line-height:1.55;color:#88776b}
+.welcome{padding:22px 30px;min-height:290px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(115deg,#fffaf4,#f8eee5)}.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#ad8d79}.welcome h2{font:900 clamp(23px,3vw,31px) Nunito;margin:8px 0 5px}.welcome p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+.robot{width:245px;height:255px;position:relative;flex:none;animation:float 3.4s ease-in-out infinite;isolation:isolate}.robot .shadow{position:absolute;bottom:5px;left:45px;width:155px;height:17px;background:#d9c8b7;filter:blur(8px);border-radius:50%;z-index:-1}.robot .antenna{position:absolute;left:119px;top:2px;width:7px;height:25px;background:#d7cabe;border-radius:6px;z-index:0}.robot .antenna:after{content:'';position:absolute;top:-9px;left:-5px;width:17px;height:17px;background:#e6b69b;border:2px solid #d7a58b;border-radius:50%;box-shadow:0 2px 5px #b78e7a55}.robot .head{position:absolute;left:49px;top:25px;width:148px;height:117px;border-radius:48px 48px 43px 43px;background:linear-gradient(145deg,#fffefa,#e6ded5);border:4px solid #d7cabe;box-shadow:inset -8px -8px 0 #e7ded5,0 7px 13px #8d796329;z-index:2}.robot .ear{position:absolute;top:69px;width:25px;height:43px;background:#e5d7ca;border:4px solid #d4c6b9;border-radius:13px;z-index:1}.robot .ear.l{left:34px}.robot .ear.r{right:34px}.robot .screen{position:absolute;left:16px;top:20px;width:108px;height:72px;border-radius:25px;background:#786e68;box-shadow:inset 0 4px 9px #514943;display:flex;align-items:center;justify-content:center;gap:27px}.robot .eye{width:11px;height:17px;border-radius:50%;background:#d9f0e2;box-shadow:0 0 10px #bde8cf}.robot .mouth{position:absolute;left:48px;top:46px;width:13px;height:9px;border-bottom:3px solid #d9f0e2;border-radius:50%}.robot .cheek{position:absolute;top:76px;width:14px;height:8px;background:#eebba9;border-radius:50%}.robot .cheek.l{left:5px}.robot .cheek.r{right:5px}.robot .neck{position:absolute;left:111px;top:137px;width:23px;height:17px;background:#d7cabe;border-radius:7px;z-index:0}.robot .body{position:absolute;left:67px;top:147px;width:113px;height:83px;border-radius:30px 30px 25px 25px;background:linear-gradient(145deg,#fffefa,#e6ded5);border:4px solid #d7cabe;box-shadow:inset -7px -6px 0 #e7ded5,0 7px 13px #8d796329;z-index:2}.robot .heart{position:absolute;left:48px;top:18px;color:#e6a995;font-size:19px;text-shadow:0 1px 2px #c98c7070}.robot .badge{position:absolute;right:9px;bottom:8px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#d8e5d3;color:#71866c;font:900 11px Nunito;border:2px solid #c0d1b9}.robot .arm{position:absolute;top:158px;width:28px;height:66px;background:linear-gradient(90deg,#e8dfd6,#fffaf4);border:4px solid #d7cabe;border-radius:18px;z-index:1}.robot .arm.l{left:43px;transform:rotate(17deg)}.robot .arm.r{right:43px;transform:rotate(-17deg)}.robot .leg{position:absolute;top:218px;width:31px;height:27px;background:#e8dfd6;border:4px solid #d7cabe;border-radius:12px 12px 15px 15px;z-index:1}.robot .leg.l{left:84px}.robot .leg.r{right:84px}@keyframes float{50%{transform:translateY(-7px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:15px 0}.stat{padding:14px 16px;border:1px solid var(--line);border-radius:17px;background:#fffaf4}.stat small{color:var(--muted);font-size:11px}.num{font:900 25px Nunito;margin:5px 0}
+.card{padding:21px;margin-bottom:15px}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.head h3{font:900 18px Nunito;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:4px}.primary{border:0;background:var(--peach);color:white;padding:11px 15px;border-radius:13px;font-weight:800}.primary:hover{background:#c98c70}.soft{border:1px solid var(--line);background:#fffaf4;color:#786b61;padding:9px 12px;border-radius:12px;font-weight:700}
+.tasklist{display:grid;gap:9px}.task{display:flex;gap:11px;align-items:flex-start;padding:13px;border:1px solid #eee4da;background:#fffdf9;border-radius:15px}.check{width:22px;height:22px;flex:none;border:1.5px solid #d6c6b8;border-radius:8px;background:#fff;color:white}.check:hover{background:var(--sage);border-color:var(--sage)}.taskbody{flex:1;min-width:0}.tasktitle{font-weight:700;font-size:13px;line-height:1.4}.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#f5eee7;color:#88776b}.tag.wait{background:#f5ead0;color:#99763c}.tag.today{background:#f8e3d8;color:#a66e54}.tag.late{background:#f6dddd;color:#a55d5d}.actions{display:flex;gap:3px}.iconbtn{border:0;background:transparent;color:#a99a8e;padding:5px;border-radius:8px}.iconbtn:hover{background:#f5eee7}.empty{text-align:center;padding:32px 10px;color:var(--muted);font-size:13px;line-height:1.7}.empty b{color:var(--ink)}
+.right{display:grid;gap:15px}.buddy{text-align:center;padding:17px;overflow:hidden}.buddy .robot{margin:-3px auto -8px;transform:scale(.78);transform-origin:top center;height:205px;animation:none}.buddy h3{font:900 17px Nunito;margin:4px 0}.buddy p{font-size:11px;color:var(--muted);margin:0}.bubble{margin-top:13px;background:#f7eee6;padding:12px;border-radius:14px;font-size:12px;color:#806e60;line-height:1.5}.reminders{padding:17px}.reminders h3{font:900 15px Nunito;margin:0 0 9px}.reminder{padding:9px 0;border-top:1px solid #f0e8df;font-size:11px;color:#7e7066;display:flex;gap:8px}.quick{display:flex;gap:8px;margin-top:12px}.quick input{min-width:0;flex:1;border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:11px;outline:none}.quick input:focus{border-color:var(--peach)}
+.modalbg{position:fixed;inset:0;background:#3e342e66;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modalbg.show{display:flex}.modal{width:min(470px,100%);background:var(--card);border-radius:22px;padding:22px}.modal h3{font:900 21px Nunito;margin:0 0 16px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:11px;font-weight:800;color:#84766b}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#fffdf9;padding:11px;border-radius:11px;color:var(--ink);outline:none}.field textarea{min-height:65px;resize:vertical}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#55483f;color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;transition:.2s;z-index:8;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}footer{text-align:center;color:#ab9d91;font-size:10px;margin:16px}
+@media(max-width:1050px){.layout{grid-template-columns:210px minmax(0,1fr)}.right{grid-column:2;grid-template-columns:1fr 1fr}.side{grid-row:1 / span 2}}@media(max-width:700px){.app{padding:13px}.layout{display:flex;flex-direction:column}.side{position:static;width:100%;padding:11px}.overline,.note{display:none}.nav{grid-template-columns:repeat(4,1fr)}.nav button{justify-content:center;flex-direction:column;gap:3px;padding:8px 3px;font-size:10px}.count{display:none}.center,.right{width:100%}.right{display:grid;grid-template-columns:1fr 1fr}.welcome{padding:18px}.welcome .robot{transform:scale(.88);transform-origin:right center;width:215px;margin-left:-8px;margin-right:-5px}.card{padding:15px}.stats{gap:7px}.stat{padding:10px}.num{font-size:21px}}@media(max-width:430px){.right{grid-template-columns:1fr}.welcome .robot{display:block;transform:scale(.72);transform-origin:right center;width:165px;margin-left:-48px;margin-right:-15px}.head{align-items:flex-start}.primary{font-size:11px;padding:10px}}
+
+/* Dashboard refresh — identité Pistache conservée */
+body{background:radial-gradient(circle at 12% 8%,#f8e9df 0,transparent 28%),radial-gradient(circle at 90% 15%,#eee5f2 0,transparent 30%),var(--bg)}
+.app{max-width:1580px;padding:26px 30px}
+.top{padding:14px 18px;background:rgba(255,250,244,.88);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.logo{background:linear-gradient(145deg,#f3d9c8,#e6d6c7);box-shadow:0 5px 12px #9b806522}
+.brand h1{font-size:21px;letter-spacing:-.4px}
+.layout{grid-template-columns:215px minmax(380px,1fr) 290px;gap:17px}
+.panel,.card{border-radius:25px;box-shadow:0 14px 34px #76604a14}
+.side{padding:18px 14px;background:rgba(255,250,244,.94)}
+.nav button{padding:13px 12px;border-radius:14px;transition:background .18s,transform .18s}
+.nav button:hover{background:#f8eee5;transform:translateX(2px)}
+.nav button.active{background:linear-gradient(100deg,#f2dfd3,#f4e9df);color:#785746;box-shadow:inset 3px 0 #d99f83}
+.welcome{min-height:345px;padding:28px 30px;position:relative;overflow:hidden;border:0;background:linear-gradient(120deg,#f9e5d8 0%,#f8eee6 48%,#e9e3ed 100%)}
+.welcome:before{content:'';position:absolute;width:310px;height:310px;border-radius:50%;background:#fffaf477;right:8%;top:10px;filter:blur(2px)}
+.welcome:after{content:'';position:absolute;inset:auto 0 0;height:7px;background:linear-gradient(90deg,#d99f83,#d5c9e2,#a9bea4);opacity:.7}
+.welcome>div:first-child{position:relative;z-index:2;max-width:52%}
+.eyebrow{color:#a87961}
+.welcome h2{font-size:clamp(26px,3vw,36px);line-height:1.13;letter-spacing:-.8px}
+.welcome p{font-size:14px;max-width:320px}
+.daily-note{position:relative;margin-top:18px;padding:12px 14px;max-width:300px;border:1px solid #ffffffa8;border-radius:16px;background:#ffffff80;backdrop-filter:blur(8px);box-shadow:0 6px 16px #53677b12}
+.daily-date{font:900 15px Nunito;color:#354b60;text-transform:capitalize}
+.daily-feast{margin-top:0;font:900 15px Nunito;color:#493f38}
+.daily-fact{margin-top:4px;font:900 15px Nunito;line-height:1.4;color:#78628e}
+
+.welcome .robot{width:300px;height:300px;transform:scale(1.12);transform-origin:center center;margin-right:10px;z-index:1}
+.stats{gap:12px;margin:15px 0}
+.stat{padding:15px 17px;border-radius:19px;background:linear-gradient(145deg,#fffaf4,#f8f0e9);box-shadow:0 7px 18px #76604a0c}
+.stat:nth-child(2){background:linear-gradient(145deg,#f5f4ed,#e9eee5)}
+.stat:nth-child(3){background:linear-gradient(145deg,#f8f1f8,#eee7f2)}
+.num{font-size:28px;color:#795d4d}
+.card{padding:22px}
+.head h3{font-size:19px}
+.primary{background:linear-gradient(110deg,#d99f83,#c98c70);box-shadow:0 5px 12px #b9816630}
+.primary:hover{background:#c98c70;transform:translateY(-1px)}
+.task{background:#fffdf9;border-color:#eee3d9;padding:14px 15px;transition:transform .16s,box-shadow .16s}
+.task:hover{transform:translateY(-1px);box-shadow:0 6px 15px #76604a0c}
+.right{gap:15px}
+.buddy{background:linear-gradient(155deg,#fffaf4,#f1e8ed);padding:16px}
+.buddy .robot{transform:scale(.78);transform-origin:top center;height:205px;animation:none}
+.buddy h3{font-size:18px}
+.bubble{background:#f6e9e1;border:1px solid #efdfd5}
+.reminders{background:#fffaf4}
+.reminders h3{font-size:16px}
+.note{background:linear-gradient(145deg,#f7eee5,#f1e9e0)}
+.datepill{background:#f8eee5}
+@media(max-width:1050px){.layout{grid-template-columns:195px minmax(0,1fr)}}
+@media(max-width:700px){
+ .app{padding:10px}.top{padding:11px 13px;border-radius:18px}
+ .layout{display:flex;flex-direction:column}.side{width:100%}
+ .welcome{min-height:265px;padding:20px 17px}
+ .welcome>div:first-child{max-width:58%}
+ .welcome h2{font-size:24px}
+ .welcome p{font-size:12px}
+ .welcome .robot{transform:scale(.82);transform-origin:right center;width:190px;height:255px;margin-left:-20px;margin-right:-8px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat{padding:10px}.num{font-size:22px}
+}
+@media(max-width:430px){
+ .welcome .robot{transform:scale(.7);width:150px;margin-left:-35px;margin-right:-10px}
+ .welcome>div:first-child{max-width:62%}
+ .welcome h2{font-size:21px}
+}
+
+
+/* Recomposition façon dashboard illustré : Pistache devient le point central */
+.layout{grid-template-columns:235px minmax(0,1fr) 285px;gap:16px;align-items:stretch}
+.center{min-width:0}
+.welcome{height:535px;min-height:535px;position:relative;display:block;overflow:hidden;padding:28px 30px;border:0;
+ background:linear-gradient(125deg,#9bd9f4 0%,#b7ddf0 28%,#f2d5e8 67%,#e7c7f1 100%)}
+.welcome:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 52% 54%,#fff8f1a8 0%,transparent 42%),linear-gradient(180deg,transparent 65%,#ffffff38)}
+.welcome:after{content:'';position:absolute;left:8%;right:8%;bottom:22px;height:24px;border-radius:50%;background:#c9b8a8;filter:blur(11px);opacity:.65}
+.welcome>div:first-child{position:absolute;z-index:4;left:30px;top:28px;max-width:245px}
+.welcome .eyebrow{color:#5d5aa8}
+.welcome h2{font-size:29px;line-height:1.08;color:#243b50;text-shadow:0 1px 0 #ffffff66}
+.welcome p{color:#536a7c;font-weight:600}
+.welcome .robot{position:absolute;z-index:2;left:50%;top:50%;width:300px;height:330px;margin:0;
+ transform:translate(-50%,-46%) scale(1.48);transform-origin:center center;animation:float 4s ease-in-out infinite}
+.welcome .robot .shadow{left:32px;width:235px;height:25px;background:#7d8caa66;filter:blur(10px)}
+.welcome .robot .antenna{background:linear-gradient(90deg,#9babbc,#f7f4ef,#9babbc);box-shadow:2px 3px 4px #65788a55}
+.welcome .robot .head{background:linear-gradient(135deg,#ffffff 0%,#f7f5f2 32%,#c9d8e6 100%);border:5px solid #aebdcb;box-shadow:inset -12px -11px 0 #b9c9d8, inset 5px 5px 8px #fff,0 13px 22px #526b8755}
+.welcome .robot .ear{background:linear-gradient(135deg,#fff,#a9bdcf);border-color:#aabaca;box-shadow:0 6px 9px #65788a55}
+.welcome .robot .screen{background:linear-gradient(145deg,#465b72,#182d45);box-shadow:inset 0 5px 12px #101c2c,0 2px 3px #fff8}
+.welcome .robot .eye{background:#bff6df;box-shadow:0 0 13px #9af4ce}
+.welcome .robot .body{background:linear-gradient(135deg,#fff 0%,#e6edf2 40%,#aebfce 100%);border:5px solid #aebdcb;box-shadow:inset -10px -8px 0 #bdcbd7,inset 5px 5px 9px #fff,0 12px 20px #526b8750}
+.welcome .robot .arm,.welcome .robot .leg{background:linear-gradient(100deg,#aebdcb,#fff 45%,#c4d2de);border-color:#aebdcb;box-shadow:0 7px 10px #526b873d}
+.welcome .robot .neck{background:linear-gradient(90deg,#aebdcb,#fff,#aebdcb)}
+.welcome .robot .badge{box-shadow:0 3px 6px #667b8855}
+.stats{position:relative;z-index:5;margin:-74px 20px 17px;grid-template-columns:repeat(3,1fr)}
+.stat{background:#fffaf4eF;backdrop-filter:blur(12px);border:1px solid #ffffffc9;box-shadow:0 9px 22px #4f627322}
+.card{position:relative;z-index:3}
+.right{align-content:start}
+.buddy .robot{filter:drop-shadow(0 8px 7px #79685a30)}
+.side{background:#fffaf4ed}
+@media(max-width:1050px){
+ .layout{grid-template-columns:190px minmax(0,1fr)}
+ .right{grid-column:2;grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+ .layout{display:flex;flex-direction:column}
+ .welcome{height:440px;min-height:440px;padding:20px}
+ .welcome>div:first-child{left:20px;top:20px;max-width:210px}
+ .welcome h2{font-size:24px}
+ .welcome .robot{transform:translate(-50%,-37%) scale(1.12);top:58%}
+ .stats{margin:-42px 8px 15px;gap:7px}
+}
+@media(max-width:430px){
+ .welcome{height:410px;min-height:410px}
+ .welcome .robot{transform:translate(-50%,-35%) scale(.98);top:59%}
+ .welcome>div:first-child{max-width:190px}
+ .welcome h2{font-size:22px}
+}
+
+
+/* Correctif mascotte : toutes les pièces restent solidaires */
+.robot{animation:none!important}
+.welcome .robot{
+ position:absolute;left:50%;top:52%;width:245px;height:255px;margin:0;
+ transform:translate(-50%,-50%) scale(1.48);transform-origin:center center;
+ animation:none!important;z-index:2
+}
+.welcome .robot .shadow{left:45px;width:155px;height:17px}
+.welcome .robot .antenna{left:119px}
+.welcome .robot .head{left:49px;top:25px}
+.welcome .robot .ear.l{left:34px}.welcome .robot .ear.r{right:34px}
+.welcome .robot .neck{left:111px;top:137px}
+.welcome .robot .body{left:67px;top:147px}
+.welcome .robot .arm.l{left:43px}.welcome .robot .arm.r{right:43px}
+.welcome .robot .leg.l{left:84px}.welcome .robot .leg.r{right:84px}
+.robot .eye,.robot .mouth{transition:transform .22s ease,width .22s ease,height .22s ease,border-radius .22s ease}
+.welcome .robot .mouth{left:48px;top:46px;width:13px;height:9px}
+.welcome .robot.happy .eye{transform:scaleY(.48);border-radius:50% 50% 45% 45%}
+.welcome .robot.happy .mouth{left:44px;top:43px;width:22px;height:14px;border-bottom-width:4px}
+.buddy .robot{animation:none!important}
+@media(max-width:700px){
+ .welcome .robot{top:59%;transform:translate(-50%,-50%) scale(1.12)}
+}
+@media(max-width:430px){
+ .welcome .robot{top:60%;transform:translate(-50%,-50%) scale(.98)}
+}
+
+
+
+/* Palette beige commune aux deux versions de Pistache */
+.welcome .robot .shadow{background:#d9c8b7}
+.welcome .robot .antenna{background:#d7cabe;box-shadow:none}
+.welcome .robot .head{background:linear-gradient(145deg,#fffefa,#e6ded5);border:4px solid #d7cabe;box-shadow:inset -8px -8px 0 #e7ded5,0 7px 13px #8d796329}
+.welcome .robot .ear{background:#e5d7ca;border:4px solid #d4c6b9;box-shadow:none}
+.welcome .robot .screen{background:#786e68;box-shadow:inset 0 4px 9px #514943}
+.welcome .robot .eye{background:#d9f0e2;box-shadow:0 0 10px #bde8cf}
+.welcome .robot .body{background:linear-gradient(145deg,#fffefa,#e6ded5);border:4px solid #d7cabe;box-shadow:inset -7px -6px 0 #e7ded5,0 7px 13px #8d796329}
+.welcome .robot .arm,.welcome .robot .leg{background:linear-gradient(90deg,#e8dfd6,#fffaf4);border:4px solid #d7cabe;box-shadow:none}
+.welcome .robot .neck{background:#d7cabe}
+
+/* Réactions faciales uniquement, mascotte ancrée à droite */
+.welcome>div:first-child{max-width:43%;left:30px;right:auto}
+.welcome .robot{
+ left:auto;right:34px;top:52%;transform:translateY(-50%) scale(1.48);
+ animation:none!important
+}
+.welcome .robot:hover .eye{transform:scaleY(.5);border-radius:50% 50% 45% 45%}
+.welcome .robot:hover .mouth{left:44px;top:43px;width:22px;height:14px;border-bottom-width:4px}
+.welcome .robot.happy,.welcome .robot.proud{animation:none!important}
+.welcome .robot.proud .eye{transform:scaleY(.72);border-radius:45%}
+.welcome .robot.proud .mouth{left:42px;top:40px;width:26px;height:18px;border-bottom:0;border-top:4px solid #d9f0e2;border-radius:50% 50% 0 0;transform:rotate(180deg)}
+@media(max-width:700px){
+ .welcome>div:first-child{max-width:52%;left:20px}
+ .welcome .robot{right:4px;left:auto;top:58%;transform:translateY(-50%) scale(1.08)}
+}
+@media(max-width:430px){
+ .welcome>div:first-child{max-width:56%}
+ .welcome .robot{right:-10px;top:62%;transform:translateY(-50%) scale(.88)}
+}
+
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="logo">☕</div><div><h1>Mon Petit Assistant</h1><p>Ton petit coin de bureau, tout doux.</p></div></div><div class="datepill" id="dateLabel"></div></header>
+<div class="layout">
+<aside class="panel side"><div class="overline">MON ESPACE</div><nav class="nav" id="nav">
+<button class="active" data-view="today">☀️ Aujourd'hui <span class="count" id="nToday">0</span></button><button data-view="all">🗂️ Reste à faire <span class="count" id="nAll">0</span></button><button data-view="waiting">💌 Transmis au client <span class="count" id="nWait">0</span></button><button data-view="late">🚨 Urgent <span class="count" id="nLate">0</span></button></nav><div class="note">🌿 <b>Un petit rappel :</b><br>Tu n'as pas besoin de tout faire aujourd'hui. On avance tranquillement, une chose après l'autre.</div></aside>
+<main class="center">
+<section class="card welcome"><div><div class="eyebrow" id="greeting">TON PETIT COIN DE TRAVAIL</div><h2>On s'organise en douceur ?</h2><p>Ajoute tes missions, je t'aide à garder le fil.<br>Promis, on ne se laisse rien échapper.</p><div class="daily-note" id="dailyNote"><div class="daily-feast" id="dailyFeast"></div><div class="daily-fact" id="dailyFact"></div></div></div><div class="robot"><div class="shadow"></div><div class="antenna"></div><div class="ear l"></div><div class="ear r"></div><div class="head"><div class="screen"><i class="eye"></i><i class="eye"></i><i class="mouth"></i></div><i class="cheek l"></i><i class="cheek r"></i></div><div class="neck"></div><div class="body"><span class="heart">♥</span><span class="badge">P</span></div><div class="arm l"></div><div class="arm r"></div><div class="leg l"></div><div class="leg r"></div></div></section>
+<section class="stats"><div class="stat"><small>À faire aujourd'hui</small><div class="num" id="sToday">0</div><small>petits pas à faire</small></div><div class="stat"><small>Transmis au client</small><div class="num" id="sWait">0</div><small>retours à surveiller</small></div><div class="stat"><small>Urgent</small><div class="num" id="sLate">0</div><small>à traiter en priorité</small></div></section>
+<section class="card"><div class="head"><div><h3 id="listTitle">Le programme du jour</h3><div class="sub" id="listSub">Tes priorités, sans pression.</div></div><button class="primary" id="add">＋ Ajouter</button></div><div class="tasklist" id="tasks"></div></section>
+<section class="card"><div class="head"><div><h3>Une pensée à me confier ?</h3><div class="sub">Ajoute une mission en un clin d'œil.</div></div></div><div class="quick"><input id="quick" placeholder="Ex. : Relancer Dupont jeudi pour le spot…"><button class="primary" id="quickBtn">Ajouter</button></div><div class="sub" style="margin-top:8px">Pour une date précise ou un dossier transmis au client, utilise « Ajouter ».</div></section>
+</main>
+<aside class="right"><section class="panel buddy"><div class="robot" id="pistache"><div class="shadow"></div><div class="antenna"></div><div class="ear l"></div><div class="ear r"></div><div class="head"><div class="screen"><i class="eye"></i><i class="eye"></i><i class="mouth"></i></div><i class="cheek l"></i><i class="cheek r"></i></div><div class="neck"></div><div class="body"><span class="heart">♥</span><span class="badge">P</span></div><div class="arm l"></div><div class="arm r"></div><div class="leg l"></div><div class="leg r"></div></div><h3>Pistache</h3><p>Ton assistant de poche</p><div class="bubble" id="speech">Coucou ! Je suis prêt à t'aider. On commence par quoi ?</div></section><section class="panel reminders"><h3>🌼 Mes petits rappels</h3><div id="reminderList"><div class="reminder">Aucun rappel pour le moment.</div></div></section></aside>
+</div><footer>Les tâches restent dans le stockage local de ce navigateur. Aucune connexion à tes comptes.</footer></div>
+<div class="modalbg" id="modalbg"><div class="modal"><h3 id="modalTitle">Ajouter une mission</h3><form id="form"><div class="field"><label for="title">Qu'est-ce qu'on doit faire ? *</label><input id="title" required maxlength="140" placeholder="Ex. : Envoyer le spot à Dupont"></div><div class="field"><label for="client">Client / dossier (facultatif)</label><input id="client" maxlength="80" placeholder="Ex. : Dupont Automobiles"></div><div class="field"><label for="kind">Type de mission</label><select id="kind"><option value="todo">À faire</option><option value="sent">Transmis au client</option></select></div><div class="field"><label for="missionDate">Date de mission</label><input id="missionDate" type="date"></div><div class="field"><label for="due">Deadline (date limite)</label><input id="due" type="date"></div><div class="field"><label for="note">Contexte / note (facultatif)</label><textarea id="note" placeholder="Dernier échange, prochaine étape…"></textarea></div><div class="modalactions"><button type="button" class="soft" id="cancel">Annuler</button><button class="primary">Enregistrer</button></div></form></div></div><div class="toast" id="toast"></div>
+<script>
+(()=>{const $=id=>document.getElementById(id),KEY='pistache.tasks.v1';let tasks=[],view='today',editing=null;try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}tasks=tasks.map(t=>({...t,status:(t.status==='followup'?'sent':(t.status||(t.kind==='waiting'?'sent':'todo'))),sentAt:t.sentAt||null,lastReminderDate:t.lastReminderDate||null}));
+const today=new Date();today.setHours(0,0,0,0);const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),date=s=>s?new Date(s+'T00:00:00'):null,fmt=s=>date(s)?.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})||'',isToday=t=>t.missionDate?t.missionDate<=iso(today):true,isLate=t=>t.due&&date(t.due)<today,active=()=>tasks.filter(t=>!t.done);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(tasks)),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),say=m=>{$('speech').textContent=m},toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)};
+const heroRobot=document.querySelector('.welcome .robot');let proudTimer;
+function celebrate(){if(!heroRobot)return;heroRobot.classList.remove('proud');void heroRobot.offsetWidth;heroRobot.classList.add('proud');clearTimeout(proudTimer);proudTimer=setTimeout(()=>heroRobot.classList.remove('proud'),1800)}
+const titles={today:['Le programme du jour','Tes priorités, sans pression.'],all:['Reste à faire','Les missions prévues après aujourd’hui, hors urgences.'],waiting:['Transmis au client','Les missions transmises au client.'],late:['Urgent','Tes rappels rapides et les missions dont la deadline approche (72 heures ou moins).']};
+function isUrgent(t){if(t.done)return false;if(t.quick&&!t.due)return true;if(!t.due)return false;const deadline=new Date(t.due+'T23:59:59').getTime();const remaining=deadline-Date.now();return Number.isFinite(deadline)&&remaining<=72*60*60*1000}
+function render(){const a=active(),quickTasks=a.filter(t=>t.quick&&!t.due),urgent=a.filter(isUrgent),visible=a.filter(t=>!t.quick),rest=visible.filter(t=>t.status==='todo'&&t.missionDate&&t.missionDate>iso(today)&&!isUrgent(t)),tod=a.filter(t=>(!t.quick&&t.status==='todo'&&isToday(t))||isUrgent(t)),wait=a.filter(t=>t.status==='sent'),late=a.filter(isUrgent);$('nToday').textContent=tod.length;$('nAll').textContent=rest.length;$('nWait').textContent=wait.length;$('nLate').textContent=late.length;$('sToday').textContent=tod.length;$('sWait').textContent=wait.length;$('sLate').textContent=late.length;$('listTitle').textContent=titles[view][0];$('listSub').textContent=titles[view][1];let list=view==='today'?tod:view==='waiting'?wait:view==='late'?late:rest;list=[...list].sort((x,y)=>(x.due||'9999').localeCompare(y.due||'9999'));$('tasks').innerHTML='';
+if(!list.length)$('tasks').innerHTML='<div class="empty"><div style="font-size:27px">🌷</div><b>Tout est calme ici !</b><br>Tu peux souffler un peu, ou ajouter une nouvelle mission.</div>';
+list.forEach(t=>{const el=document.createElement('div');el.className='task';el.innerHTML='<button class="check" title="Passer à l’étape suivante">✓</button><div class="taskbody"><div class="tasktitle"></div><div class="meta"></div></div><div class="actions"><button class="iconbtn edit" title="Modifier">✎</button><button class="iconbtn del" title="Supprimer">×</button></div>';el.querySelector('.tasktitle').textContent=t.title;const meta=el.querySelector('.meta');const tag=(txt,cls='')=>{const s=document.createElement('span');s.className='tag '+cls;s.textContent=txt;meta.append(s)};if(t.client)tag('▣ '+t.client);if(t.missionDate)tag('Mission : '+fmt(t.missionDate),t.missionDate<iso(today)?'today':'');const statusLabels={todo:['À faire',''],sent:['Transmis au client','wait']};if(isUrgent(t))tag('Urgent','late');tag(statusLabels[t.status]?.[0]||'À faire',statusLabels[t.status]?.[1]||'');if(t.status==='sent'&&t.sentAt){const sentDate=new Date(t.sentAt);tag('Envoyée le '+sentDate.toLocaleDateString('fr-FR')+' à '+sentDate.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),'')}if(t.due){const overdue=isLate(t);tag('Deadline : '+fmt(t.due),overdue?'late':isToday(t)?'today':'')}if(t.note)tag('Note : '+t.note);
+el.querySelector('.check').onclick=()=>{const item=tasks.find(x=>x.id===t.id);if(!item)return;if(item.status==='todo'){item.status='sent';item.sentAt=new Date().toISOString();item.lastReminderDate=null;say('Mission envoyée au client !');save();render();toast('Statut mis à jour : Transmis au client')}else{item.status='done';item.done=true;celebrate();say('Bravo ! Mission validée.')}save();render();if(item.status==='done')toast('Mission validée !')};el.querySelector('.del').onclick=()=>{if(confirm('Supprimer définitivement cette tâche ?')){tasks=tasks.filter(x=>x.id!==t.id);save();render();toast('Tâche supprimée.')}};el.querySelector('.edit').onclick=()=>open(t);$('tasks').append(el)});
+const reminders=[...new Map([...a.filter(t=>t.quick&&!t.due),...urgent].map(t=>[t.id,t])).values()];$('reminderList').innerHTML=reminders.length?'':'<div class="reminder">Aucun rappel pour le moment. Pistache peut se détendre !</div>';reminders.forEach(t=>{const r=document.createElement('div');r.className='reminder';const label=document.createElement('span');label.textContent=(isUrgent(t)?'🚨 Urgent · ':'💭 ')+t.title;r.append(label);const done=document.createElement('button');done.className='iconbtn';done.type='button';done.title='Supprimer définitivement';done.textContent='✓';done.style.marginLeft='auto';done.onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);save();render();toast('Rappel supprimé définitivement.')};r.append(done);$('reminderList').append(r)});if(late.length)say('Psst… j’ai repéré '+late.length+' mission(s) urgente(s). On regarde ça ensemble ?');else if(!a.length)say('Ton carnet est tout léger. On peut commencer une nouvelle journée !')}
+function open(t){editing=t?.id||null;$('modalTitle').textContent=t?'Modifier la mission':'Ajouter une mission';$('title').value=t?.title||'';$('client').value=t?.client||'';$('kind').value=t?.status==='sent'?'sent':'todo';$('missionDate').value=t?.missionDate||iso(today);$('due').value=t?.due||'';$('note').value=t?.note||'';$('modalbg').classList.add('show');$('title').focus()}function close(){$('modalbg').classList.remove('show');$('form').reset();editing=null}
+$('add').onclick=()=>open();$('cancel').onclick=close;$('modalbg').onclick=e=>{if(e.target===$('modalbg'))close()};$('form').onsubmit=e=>{e.preventDefault();const previous=editing?tasks.find(x=>x.id===editing):null;const t={id:editing||uid(),title:$('title').value.trim(),client:$('client').value.trim(),status:$('kind').value==='sent'?'sent':'todo',missionDate:$('missionDate').value||iso(today),sentAt:previous?.sentAt||null,lastReminderDate:previous?.lastReminderDate||null,due:$('due').value,note:$('note').value.trim(),done:false};if(t.status==='sent'&&!t.sentAt)t.sentAt=new Date().toISOString();if(!t.title)return;if(editing)tasks=tasks.map(x=>x.id===editing?t:x);else tasks.push(t);save();close();render();say('C’est ajouté ! Je garde cette mission bien au chaud dans mon carnet.');toast('Mission enregistrée sur cet appareil.')};
+$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.view;$('nav').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
+function quick(){const v=$('quick').value.trim();if(!v)return;const low=v.toLowerCase(),days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];let due='';days.forEach((d,i)=>{if(!due&&low.includes(d)){let n=(i-today.getDay()+7)%7;if(!n)n=7;const dt=new Date(today);dt.setDate(dt.getDate()+n);due=iso(dt)}});const status=/attendre|attente|réponse|retour|validation|envoyé|envoyée/.test(low)?'sent':'todo';tasks.push({id:uid(),title:v,client:'',status:'todo',quick:true,missionDate:'',sentAt:null,lastReminderDate:null,due:'',note:'',done:false});save();$('quick').value='';render();say('Bien reçu ! Je garde cette pensée dans tes petits rappels.');toast('Ajouté à tes petits rappels.')}
+$('quickBtn').onclick=quick;$('quick').addEventListener('keydown',e=>{if(e.key==='Enter')quick()});
+let reminderNudgeIndex=0;function hourlyReminderNudge(){const current=active();const items=[...new Map([...current.filter(t=>t.quick&&!t.due),...current.filter(isUrgent)].map(t=>[t.id,t])).values()];if(!items.length)return;const item=items[reminderNudgeIndex%items.length];reminderNudgeIndex++;const prefix=isUrgent(item)?'Petit rappel urgent':'Petit rappel';say(prefix+' : pense à « '+item.title+' ».');toast(prefix+' : '+item.title)}setInterval(hourlyReminderNudge,60*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});setInterval(render,60000);
+$('dateLabel').textContent=today.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+function easterSunday(year){
+ const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+ return new Date(year,month-1,day);
+}
+function frenchPublicHolidays(year){
+ const fixed=['01-01','05-01','05-08','07-14','08-15','11-01','11-11','12-25'].map(x=>year+'-'+x);
+ const easter=easterSunday(year);
+ const movable=[1,39,50].map(offset=>{const d=new Date(easter);d.setDate(d.getDate()+offset);return iso(d)});
+ return new Set([...fixed,...movable]);
+}
+function currentDeadline(){
+ const deadline=new Date(today);deadline.setDate(deadline.getDate()+3);
+ while(true){
+  const holidays=frenchPublicHolidays(deadline.getFullYear());
+  if(deadline.getDay()!==0&&deadline.getDay()!==6&&!holidays.has(iso(deadline)))break;
+  deadline.setDate(deadline.getDate()+1);
+ }
+ return deadline;
+}
+$('dailyFeast').textContent='La deadline actuelle :';
+$('dailyFact').textContent=currentDeadline().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('greeting').textContent=new Date().getHours()<12?'BONJOUR, ON S’Y MET EN DOUCEUR ?':'BON RETOUR, ON REPREND TRANQUILLEMENT ?';render();
+})();
+</script></body></html>
