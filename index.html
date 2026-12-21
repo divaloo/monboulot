@@ -246,7 +246,7 @@ function currentDeadline(){
  }
  return deadline;
 }
-$('dailyFeast').textContent='La deadline actuelle :';
+$('dailyFeast').textContent='Aujourd’hui on travaille pour le :';
 $('dailyFact').textContent=currentDeadline().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('greeting').textContent=new Date().getHours()<12?'BONJOUR, ON S’Y MET EN DOUCEUR ?':'BON RETOUR, ON REPREND TRANQUILLEMENT ?';render();
 })();
 </script></body></html>
