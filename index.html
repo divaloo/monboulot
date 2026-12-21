@@ -76,6 +76,55 @@ body{background:radial-gradient(circle at 12% 8%,#f8e9df 0,transparent 28%),radi
  .welcome h2{font-size:21px}
 }
 
+
+/* Recomposition façon dashboard illustré : Pistache devient le point central */
+.layout{grid-template-columns:235px minmax(0,1fr) 285px;gap:16px;align-items:stretch}
+.center{min-width:0}
+.welcome{height:535px;min-height:535px;position:relative;display:block;overflow:hidden;padding:28px 30px;border:0;
+ background:linear-gradient(125deg,#9bd9f4 0%,#b7ddf0 28%,#f2d5e8 67%,#e7c7f1 100%)}
+.welcome:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 52% 54%,#fff8f1a8 0%,transparent 42%),linear-gradient(180deg,transparent 65%,#ffffff38)}
+.welcome:after{content:'';position:absolute;left:8%;right:8%;bottom:22px;height:24px;border-radius:50%;background:#c9b8a8;filter:blur(11px);opacity:.65}
+.welcome>div:first-child{position:absolute;z-index:4;left:30px;top:28px;max-width:245px}
+.welcome .eyebrow{color:#5d5aa8}
+.welcome h2{font-size:29px;line-height:1.08;color:#243b50;text-shadow:0 1px 0 #ffffff66}
+.welcome p{color:#536a7c;font-weight:600}
+.welcome .robot{position:absolute;z-index:2;left:50%;top:50%;width:300px;height:330px;margin:0;
+ transform:translate(-50%,-46%) scale(1.48);transform-origin:center center;animation:float 4s ease-in-out infinite}
+.welcome .robot .shadow{left:32px;width:235px;height:25px;background:#7d8caa66;filter:blur(10px)}
+.welcome .robot .antenna{background:linear-gradient(90deg,#9babbc,#f7f4ef,#9babbc);box-shadow:2px 3px 4px #65788a55}
+.welcome .robot .head{background:linear-gradient(135deg,#ffffff 0%,#f7f5f2 32%,#c9d8e6 100%);border:5px solid #aebdcb;box-shadow:inset -12px -11px 0 #b9c9d8, inset 5px 5px 8px #fff,0 13px 22px #526b8755}
+.welcome .robot .ear{background:linear-gradient(135deg,#fff,#a9bdcf);border-color:#aabaca;box-shadow:0 6px 9px #65788a55}
+.welcome .robot .screen{background:linear-gradient(145deg,#465b72,#182d45);box-shadow:inset 0 5px 12px #101c2c,0 2px 3px #fff8}
+.welcome .robot .eye{background:#bff6df;box-shadow:0 0 13px #9af4ce}
+.welcome .robot .body{background:linear-gradient(135deg,#fff 0%,#e6edf2 40%,#aebfce 100%);border:5px solid #aebdcb;box-shadow:inset -10px -8px 0 #bdcbd7,inset 5px 5px 9px #fff,0 12px 20px #526b8750}
+.welcome .robot .arm,.welcome .robot .leg{background:linear-gradient(100deg,#aebdcb,#fff 45%,#c4d2de);border-color:#aebdcb;box-shadow:0 7px 10px #526b873d}
+.welcome .robot .neck{background:linear-gradient(90deg,#aebdcb,#fff,#aebdcb)}
+.welcome .robot .badge{box-shadow:0 3px 6px #667b8855}
+.stats{position:relative;z-index:5;margin:-74px 20px 17px;grid-template-columns:repeat(3,1fr)}
+.stat{background:#fffaf4eF;backdrop-filter:blur(12px);border:1px solid #ffffffc9;box-shadow:0 9px 22px #4f627322}
+.card{position:relative;z-index:3}
+.right{align-content:start}
+.buddy .robot{filter:drop-shadow(0 8px 7px #79685a30)}
+.side{background:#fffaf4ed}
+@media(max-width:1050px){
+ .layout{grid-template-columns:190px minmax(0,1fr)}
+ .right{grid-column:2;grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+ .layout{display:flex;flex-direction:column}
+ .welcome{height:440px;min-height:440px;padding:20px}
+ .welcome>div:first-child{left:20px;top:20px;max-width:210px}
+ .welcome h2{font-size:24px}
+ .welcome .robot{transform:translate(-50%,-37%) scale(1.12);top:58%}
+ .stats{margin:-42px 8px 15px;gap:7px}
+}
+@media(max-width:430px){
+ .welcome{height:410px;min-height:410px}
+ .welcome .robot{transform:translate(-50%,-35%) scale(.98);top:59%}
+ .welcome>div:first-child{max-width:190px}
+ .welcome h2{font-size:22px}
+}
+
 </style></head>
 <body><div class="app">
 <header class="top"><div class="brand"><div class="logo">☕</div><div><h1>Mon Petit Assistant</h1><p>Ton petit coin de bureau, tout doux.</p></div></div><div class="datepill" id="dateLabel"></div></header>
