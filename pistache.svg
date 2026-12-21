@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+ <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#c9d8e6"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#465b72"/><stop offset="1" stop-color="#182d45"/></linearGradient>
+</defs>
+<path d="M32 7V3" stroke="#aebdcb" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="5" r="4" fill="#e6b69b" stroke="#d7a58b" stroke-width="1.5"/>
+<rect x="3" y="23" width="9" height="19" rx="4.5" fill="url(#shell)" stroke="#aebdcb" stroke-width="2"/>
+<rect x="52" y="23" width="9" height="19" rx="4.5" fill="url(#shell)" stroke="#aebdcb" stroke-width="2"/>
+<rect x="9" y="10" width="46" height="43" rx="15" fill="url(#shell)" stroke="#aebdcb" stroke-width="3"/>
+<rect x="15" y="17" width="34" height="26" rx="9" fill="url(#screen)"/>
+<ellipse cx="25" cy="28" rx="3" ry="5" fill="#bff6df"/><ellipse cx="39" cy="28" rx="3" ry="5" fill="#bff6df"/>
+<path d="M27 35 Q32 41 37 35" fill="none" stroke="#bff6df" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="14" cy="36" rx="3" ry="2" fill="#eebba9"/><ellipse cx="50" cy="36" rx="3" ry="2" fill="#eebba9"/>
+<path d="M25 49h14" stroke="#aebdcb" stroke-width="3" stroke-linecap="round"/>
+<path d="M43 47l3 3-3 3-3-3z" fill="#d8e5d3" stroke="#aebdcb" stroke-width="1"/>
+</svg>
